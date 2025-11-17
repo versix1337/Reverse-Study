@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProCAD - Professional CAD Engineering Tool</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Toolbar -->
+        <div class="toolbar top-toolbar">
+            <div class="toolbar-section">
+                <button id="newFile" class="toolbar-btn" title="New (Ctrl+N)">
+                    <span class="icon">📄</span> New
+                </button>
+                <button id="openFile" class="toolbar-btn" title="Open (Ctrl+O)">
+                    <span class="icon">📁</span> Open
+                </button>
+                <button id="saveFile" class="toolbar-btn" title="Save (Ctrl+S)">
+                    <span class="icon">💾</span> Save
+                </button>
+                <button id="exportSVG" class="toolbar-btn" title="Export as SVG">
+                    <span class="icon">📤</span> SVG
+                </button>
+                <button id="exportDXF" class="toolbar-btn" title="Export as DXF">
+                    <span class="icon">📤</span> DXF
+                </button>
+            </div>
+
+            <div class="toolbar-section">
+                <button id="undo" class="toolbar-btn" title="Undo (Ctrl+Z)">
+                    <span class="icon">↶</span> Undo
+                </button>
+                <button id="redo" class="toolbar-btn" title="Redo (Ctrl+Y)">
+                    <span class="icon">↷</span> Redo
+                </button>
+            </div>
+
+            <div class="toolbar-section">
+                <label>
+                    <input type="checkbox" id="snapToGrid" checked> Snap to Grid
+                </label>
+                <label>
+                    <input type="checkbox" id="showGrid" checked> Show Grid
+                </label>
+                <label>
+                    Grid: <input type="number" id="gridSize" value="20" min="5" max="100" style="width: 60px;">
+                </label>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- Left Toolbar -->
+            <div class="toolbar left-toolbar">
+                <div class="tool-group">
+                    <h3>Drawing Tools</h3>
+                    <button class="tool-btn active" data-tool="select" title="Select (V)">
+                        <span class="icon">🖱️</span>
+                        <span class="tool-label">Select</span>
+                    </button>
+                    <button class="tool-btn" data-tool="line" title="Line (L)">
+                        <span class="icon">📏</span>
+                        <span class="tool-label">Line</span>
+                    </button>
+                    <button class="tool-btn" data-tool="polyline" title="Polyline (P)">
+                        <span class="icon">〰️</span>
+                        <span class="tool-label">Polyline</span>
+                    </button>
+                    <button class="tool-btn" data-tool="rectangle" title="Rectangle (R)">
+                        <span class="icon">▭</span>
+                        <span class="tool-label">Rectangle</span>
+                    </button>
+                    <button class="tool-btn" data-tool="circle" title="Circle (C)">
+                        <span class="icon">○</span>
+                        <span class="tool-label">Circle</span>
+                    </button>
+                    <button class="tool-btn" data-tool="arc" title="Arc (A)">
+                        <span class="icon">◠</span>
+                        <span class="tool-label">Arc</span>
+                    </button>
+                    <button class="tool-btn" data-tool="polygon" title="Polygon">
+                        <span class="icon">⬡</span>
+                        <span class="tool-label">Polygon</span>
+                    </button>
+                    <button class="tool-btn" data-tool="spline" title="Spline (S)">
+                        <span class="icon">〜</span>
+                        <span class="tool-label">Spline</span>
+                    </button>
+                    <button class="tool-btn" data-tool="text" title="Text (T)">
+                        <span class="icon">T</span>
+                        <span class="tool-label">Text</span>
+                    </button>
+                </div>
+
+                <div class="tool-group">
+                    <h3>Modify</h3>
+                    <button class="tool-btn" data-tool="move" title="Move (M)">
+                        <span class="icon">✋</span>
+                        <span class="tool-label">Move</span>
+                    </button>
+                    <button class="tool-btn" data-tool="rotate" title="Rotate">
+                        <span class="icon">🔄</span>
+                        <span class="tool-label">Rotate</span>
+                    </button>
+                    <button class="tool-btn" data-tool="scale" title="Scale">
+                        <span class="icon">⇔</span>
+                        <span class="tool-label">Scale</span>
+                    </button>
+                    <button class="tool-btn" data-tool="mirror" title="Mirror">
+                        <span class="icon">⇆</span>
+                        <span class="tool-label">Mirror</span>
+                    </button>
+                    <button class="tool-btn" data-tool="offset" title="Offset">
+                        <span class="icon">⇥</span>
+                        <span class="tool-label">Offset</span>
+                    </button>
+                    <button id="deleteBtn" class="tool-btn" title="Delete (Del)">
+                        <span class="icon">🗑️</span>
+                        <span class="tool-label">Delete</span>
+                    </button>
+                </div>
+
+                <div class="tool-group">
+                    <h3>Measure</h3>
+                    <button class="tool-btn" data-tool="dimension" title="Dimension">
+                        <span class="icon">📐</span>
+                        <span class="tool-label">Dimension</span>
+                    </button>
+                    <button class="tool-btn" data-tool="measure" title="Measure Distance">
+                        <span class="icon">📏</span>
+                        <span class="tool-label">Measure</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Canvas Area -->
+            <div class="canvas-container">
+                <canvas id="cadCanvas"></canvas>
+                <div class="status-bar">
+                    <span id="coordinates">X: 0, Y: 0</span>
+                    <span id="zoom">Zoom: 100%</span>
+                    <span id="currentTool">Tool: Select</span>
+                    <span id="status">Ready</span>
+                </div>
+            </div>
+
+            <!-- Right Panel -->
+            <div class="right-panel">
+                <div class="panel-section">
+                    <h3>Properties</h3>
+                    <div id="properties">
+                        <label>
+                            Stroke Color:
+                            <input type="color" id="strokeColor" value="#000000">
+                        </label>
+                        <label>
+                            Fill Color:
+                            <input type="color" id="fillColor" value="#ffffff">
+                        </label>
+                        <label>
+                            <input type="checkbox" id="fillEnabled"> Fill
+                        </label>
+                        <label>
+                            Line Width:
+                            <input type="number" id="lineWidth" value="2" min="1" max="20">
+                        </label>
+                        <label>
+                            Line Style:
+                            <select id="lineStyle">
+                                <option value="solid">Solid</option>
+                                <option value="dashed">Dashed</option>
+                                <option value="dotted">Dotted</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3>Layers</h3>
+                    <div id="layers">
+                        <div class="layer-item active" data-layer="0">
+                            <input type="checkbox" checked class="layer-visible">
+                            <span class="layer-name">Layer 1</span>
+                            <button class="layer-delete">×</button>
+                        </div>
+                    </div>
+                    <button id="addLayer" class="btn-small">+ Add Layer</button>
+                </div>
+
+                <div class="panel-section">
+                    <h3>Precision Input</h3>
+                    <div id="precisionInput">
+                        <label>
+                            X: <input type="number" id="preciseX" step="0.1">
+                        </label>
+                        <label>
+                            Y: <input type="number" id="preciseY" step="0.1">
+                        </label>
+                        <label>
+                            Length: <input type="number" id="preciseLength" step="0.1">
+                        </label>
+                        <label>
+                            Angle: <input type="number" id="preciseAngle" step="1">°
+                        </label>
+                        <button id="applyPrecise" class="btn-small">Apply</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="file" id="fileInput" style="display: none;" accept=".cad,.json">
+
+    <script src="cad-engine.js"></script>
+</body>
+</html>
